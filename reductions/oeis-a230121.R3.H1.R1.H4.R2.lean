@@ -1,7 +1,7 @@
 import OMAReductions.R_oeis_a230121_R3_H1_R1
 
 /-!
-Four consecutive divisibility tests for A230121.
+Four consecutive divisibility tests and a variable gap for A230121.
 Credit: @damred
 
 With d = t-z, the triangular identity becomes
@@ -16,8 +16,17 @@ The witness pattern is from @RiverMint78, here extended to composite
 norms and equal parameters with cofactor times r*s at least two.
 -- Source: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a230121.R2.H1.lean (via LTS Wiki)
 
-H3 only needs the exceptional inputs where neither outer shift admits
-two nonparallel factors and neither inner shift admits the indicated norm.
+H3 also allows y-x = b*d ± 1 with d = e*m*s². This extends the odd
+coefficient construction of OMA.R_oeis_a230121_R3.quadratic_families
+to even coefficients using e = 2. H1 gives a direct divisibility
+criterion for b = 3. H2 lets us use pairs of factors without searching
+for a divisor with r > 2s.
+
+For example, at k = 808939 and n = 327191557327 the second equality
+in H3 holds with (b,e,m,a,s) = (5,1,67727501,31,10).
+
+H4 only needs the exceptional inputs where neither outer shift admits
+two nonparallel factors and the inner and variable-coefficient tests both fail.
 -/
 
 namespace OMA.R_oeis_a230121_R3_H1_R1_H4_R2
@@ -32,7 +41,18 @@ def H2 : Prop :=
   ∀ a b c d : ℕ, 0 < b → b ≤ a → 0 < d → d ≤ c → a*d ≠ b*c →
     ∃ r s : ℕ, 0 < s ∧ 2*s < r ∧ r*r+r*s+s*s ∣ (a*a+a*b+b*b)*(c*c+c*d+d*d)
 
-def H3 : Prop := ∀ n k : ℕ, 70 ≤ k → (k % 15 = 4 ∨ k % 15 = 10) →
+def H3 : Prop :=
+  ∀ n : ℕ, ∀ b e m a s : ℕ, (e = 1 ∨ e = 2) → 0 < s →
+    let D := e*m*s*s
+    let X := m*a*s
+    let Y := X+b*D
+    let Q := 2*m*a*a + e*(2*(b+2)*X+(b*b+2*b)*D)
+    2 ≤ X → X+2*Y ≤ n+1 →
+    (Q + e*b = e*(2*n+3+D) ∨ Q = e*(2*n+3+D+b)) →
+    ∃ x y z t : ℕ, 0 < x ∧ x ≤ y ∧ y ≤ z ∧ x+y+z = n ∧
+      x*(x+1)/2 + y*(y+1)/2 + z*(z+1)/2 = t*(t+1)/2
+
+def H4 : Prop := ∀ n k : ℕ, 70 ≤ k → (k % 15 = 4 ∨ k % 15 = 10) →
     k*(k+1) = 2*(n+3) → (4*n+13).Prime →
     (k % 13 = 1 ∨ k % 13 = 6 ∨ k % 13 = 11) →
     (k % 19 = 0 ∨ k % 19 = 4 ∨ k % 19 = 5 ∨ k % 19 = 8 ∨ k % 19 = 9 ∨
@@ -46,6 +66,13 @@ def H3 : Prop := ∀ n k : ℕ, 70 ≤ k → (k % 15 = 4 ∨ k % 15 = 10) →
     (∀ a b c d : ℕ, 0 < b → b ≤ a → 0 < d → d ≤ c →
       let q := (a*a+a*b+b*b)*(c*c+c*d+d*d)
       (q ∣ n ∨ q ∣ n+3) → a*d = b*c) →
+    (∀ b e m a s : ℕ, (e = 1 ∨ e = 2) → 0 < s →
+      let D := e*m*s*s
+      let X := m*a*s
+      let Y := X+b*D
+      let Q := 2*m*a*a + e*(2*(b+2)*X+(b*b+2*b)*D)
+      2 ≤ X → X+2*Y ≤ n+1 →
+      ¬ (Q + e*b = e*(2*n+3+D) ∨ Q = e*(2*n+3+D+b))) →
     ∃ x y z t : ℕ, 0 < x ∧ x ≤ y ∧ y ≤ z ∧ x+y+z = n ∧
       x*(x+1)/2 + y*(y+1)/2 + z*(z+1)/2 = t*(t+1)/2
 
@@ -89,8 +116,8 @@ theorem innerShifts (n r s m : ℕ) (hr : 0 < r) (hrs : r ≤ s) (hm : 2 ≤ m*r
     rw [hy,hz,ht] at hnorm hlin
     grind only
 
-theorem main : H1 → H2 → H3 → OMA.R_oeis_a230121_R3_H1_R1.H4 := by
-  intro outer compose residual n k hk h15 he hp h13 h19 h31 h35
+theorem main : H1 → H2 → H3 → H4 → OMA.R_oeis_a230121_R3_H1_R1.H4 := by
+  intro outer compose variableGap residual n k hk h15 he hp h13 h19 h31 h35
   have hn : 13 < n := by
     clear h15 hp h13 h19 h31 h35
     have hb : 70*71 ≤ k*(k+1) := Nat.mul_le_mul hk (Nat.succ_le_succ hk)
@@ -104,6 +131,14 @@ theorem main : H1 → H2 → H3 → OMA.R_oeis_a230121_R3_H1_R1.H4 := by
       (r*r+r*s+s*s ∣ n ∨ r*r+r*s+s*s ∣ n+3)
   · obtain ⟨r,s,hs,hr,hd⟩ := good
     exact outer n r s hn hs hr hd
+  by_cases extra : ∃ b e m a s : ℕ, (e = 1 ∨ e = 2) ∧ 0 < s ∧
+      (let D := e*m*s*s
+       let X := m*a*s
+       let Y := X+b*D
+       let Q := 2*m*a*a + e*(2*(b+2)*X+(b*b+2*b)*D)
+       2 ≤ X ∧ X+2*Y ≤ n+1 ∧ (Q + e*b = e*(2*n+3+D) ∨ Q = e*(2*n+3+D+b)))
+  · obtain ⟨b,e,m,a,s,he',hs,hx,hz,hq⟩ := extra
+    exact variableGap n b e m a s he' hs hx hz hq
   apply residual n k hk h15 he hp h13 h19 h31 h35
   · exact fun r s m hr hrs hm h => hit ⟨r,s,m,hr,hrs,hm,h⟩
   · intro r s hs hd
@@ -113,5 +148,7 @@ theorem main : H1 → H2 → H3 → OMA.R_oeis_a230121_R3_H1_R1.H4 := by
     intro hne
     obtain ⟨r,s,hs,hr,div⟩ := compose a b c d hb ha hd hc hne
     exact good ⟨r,s,hs,hr,hq.imp (Nat.dvd_trans div) (Nat.dvd_trans div)⟩
+  · intro b e m a s he' hs D X Y Q hx hz hq
+    exact extra ⟨b,e,m,a,s,he',hs,hx,hz,hq⟩
 
 end OMA.R_oeis_a230121_R3_H1_R1_H4_R2
