@@ -101,13 +101,20 @@ theorem bit_sieve (N : ℕ) (ds : List ℕ)
 -- Wheel checker by @ksepehr, including bands, comp_spec and supply.
 -- Source: https://github.com/lefttosolve2/open-math-agents/pull/272451
 
+-- Use Nat primitives directly in the kernel checks to avoid reducing typeclass projections.
 def bands (d : ℕ) : ℕ → ℕ
   | 0 => 1
   | k+1 =>
     let x := bands d k
-    x ||| (x <<< (d <<< k))
+    Nat.lor x (Nat.shiftLeft x (Nat.shiftLeft d k))
 
-def stripeFor (n d : ℕ) := bands d ((n/d+1).log2+1)
+theorem bands_succ (d k : ℕ) :
+    bands d (k+1) = bands d k ||| (bands d k <<< (d <<< k)) := by
+  rw [bands] <;> rfl
+
+def stripeFor (n d : ℕ) := bands d ((Nat.div n d).succ.log2.succ)
+
+theorem stripeFor_eq (n d : ℕ) : stripeFor n d = bands d ((n/d+1).log2+1) := rfl
 
 theorem bands_bit {d : ℕ} (hd : 0 < d) (k j : ℕ) :
     (bands d k).testBit j = true ↔ j < d*2^k ∧ d ∣ j := by
@@ -116,7 +123,7 @@ theorem bands_bit {d : ℕ} (hd : 0 < d) (k j : ℕ) :
     rw [bands,Nat.testBit_one_eq_true_iff_self_eq_zero,pow_zero,mul_one]
     exact ⟨fun e => e.symm ▸ ⟨hd,dvd_zero _⟩,fun h => Nat.eq_zero_of_dvd_of_lt h.2 h.1⟩
   | succ k ih =>
-    rw [bands,Nat.testBit_or, Bool.or_eq_true,Nat.testBit_shiftLeft,Bool.and_eq_true,
+    rw [bands_succ,Nat.testBit_or, Bool.or_eq_true,Nat.testBit_shiftLeft,Bool.and_eq_true,
       decide_eq_true_iff,Nat.shiftLeft_eq,ih,ih,pow_succ,← mul_assoc]
     have hdv : d ∣ d*2^k := dvd_mul_right _ _
     constructor
@@ -130,7 +137,7 @@ theorem bands_bit {d : ℕ} (hd : 0 < d) (k j : ℕ) :
 
 lemma stripeFor_bit {d S x : ℕ} (hd : 0 < d) (hx : x < S+d) :
     (stripeFor S d).testBit x = true ↔ d ∣ x := by
-  rw [stripeFor,bands_bit hd,and_iff_right_iff_imp]
+  rw [stripeFor_eq,bands_bit hd,and_iff_right_iff_imp]
   intro
   have h := Nat.lt_log2_self (n:=S/d+1)
   have h' := Nat.mul_le_mul_left d h
@@ -140,10 +147,17 @@ lemma stripeFor_bit {d S x : ℕ} (hd : 0 < d) (hx : x < S+d) :
 /-- A word stores a prime and the inverse of six modulo that prime. -/
 def composites (ps : List ℕ) (a S r : ℕ) : ℕ :=
   ps.foldl (fun (B c : ℕ) =>
-    let p := c%65536
-    let v := c/65536
-    let M := stripeFor S p >>> ((a + r*v)%p)
-    B ||| M) 0
+    let p := Nat.mod c 65536
+    let v := Nat.div c 65536
+    let M := Nat.shiftRight (stripeFor S p) (Nat.mod (Nat.add a (Nat.mul r v)) p)
+    Nat.lor B M) 0
+
+theorem composites_eq (ps : List ℕ) (a S r : ℕ) :
+    composites ps a S r = ps.foldl (fun (B c : ℕ) =>
+      let p := c%65536
+      let v := c/65536
+      let M := stripeFor S p >>> ((a + r*v)%p)
+      B ||| M) 0 := rfl
 
 def correct (ps : List ℕ) (D : ℕ) : Prop :=
   (∀ p : ℕ, p.Prime → 5 ≤ p → p < D → ∃ c ∈ ps, p=c%65536) ∧
@@ -203,8 +217,7 @@ theorem comp_spec {ps : List ℕ} {D a S i r : ℕ} (hc : correct ps D)
       rw [List.foldl_cons,ih (by exact fun z hz => hl z (List.mem_cons_of_mem c hz)),
         List.forall_mem_cons,Nat.testBit_or,Bool.or_eq_false_iff,← hit]
       simp [and_assoc]
-  unfold composites
-  rw [aux ps hc.2, Nat.zero_testBit,eq_self,true_and]
+  rw [composites_eq,aux ps hc.2, Nat.zero_testBit,eq_self,true_and]
   constructor
   · intro hn
     by_contra h
