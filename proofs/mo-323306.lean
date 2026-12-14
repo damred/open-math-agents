@@ -16,15 +16,17 @@ theorem OMA.solution : type_of% @OMA.S_mo_323306.main := by
     intro a b
     rw [Real.dist_eq, NNReal.coe_one, one_mul]
     unfold horofunction
-    exact abs_le.mpr ⟨by linarith [dist_triangle b a y,
-      dist_comm b a], by linarith [dist_triangle a b y]⟩
+    refine abs_le.mpr ⟨?_, ?_⟩
+    · linarith [dist_triangle b a y, dist_comm b a]
+    · linarith [dist_triangle a b y]
   · intro y z
     let S := Set.range fun x : X => |horofunction w y x - horofunction w z x|
     have upper : ∀ t ∈ S, t ≤ 2 * dist y z := by
       rintro _ ⟨x, rfl⟩
       unfold horofunction
-      exact abs_le.mpr ⟨by linarith [dist_triangle x y z, triangle w y z],
-        by linarith [triangle x y z, dist_triangle w y z]⟩
+      refine abs_le.mpr ⟨?_, ?_⟩
+      · linarith [dist_triangle x y z, triangle w y z]
+      · linarith [triangle x y z, dist_triangle w y z]
     have bd : BddAbove S := ⟨2 * dist y z, fun _ ht => upper _ ht⟩
     have atPoint (x : X) : |horofunction w y x - horofunction w z x| ≤ sSup S :=
       le_csSup bd ⟨x, rfl⟩
