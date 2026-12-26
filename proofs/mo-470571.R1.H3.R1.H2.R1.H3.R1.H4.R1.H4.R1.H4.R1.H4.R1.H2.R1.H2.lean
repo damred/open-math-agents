@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_470571_R1_H3_R1_H2_R1_H3_R1_H4_R1_H4_R1_H4_R1_H4_R1_H2_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 -- Write m = 183 k. The size condition gives k < 2^15.
 -- A balanced recursion checks divisibility using just the fixed numerator.
