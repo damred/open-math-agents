@@ -18,7 +18,7 @@ private theorem centeredBound {T : Type} [Fintype T] [Nonempty T]
       hq, sum_const, card_univ, nsmul_eq_mul]
     dsimp [c]
     field_simp
-    <;> ring
+    ring
   have h := Finset.sum_mul_sq_le_sq_mul_sq univ w (fun p => q p - c)
   rw [he, hv] at h
   exact h
@@ -31,7 +31,14 @@ theorem OMA.solution : OMA.R_oeis_a256963_R1_H3_R1_H2_R1.H1 := by
       (∑ p, u p * q p) = (∑ i ∈ range n, u (X i)) / (n:ℝ) := by
     simp only [q, ← mul_div_assoc, mul_sum, ← Finset.sum_div]
     rw [sum_comm]
-    simp [mul_ite]
+    apply congrArg (fun z : ℝ => z / (n:ℝ))
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.sum_eq_single (X i)]
+    · rw [if_pos rfl, mul_one]
+    · intro p _ hp
+      rw [if_neg (Ne.symm hp), mul_zero]
+    · simp
   have hq : ∑ p, q p = 1 := by
     have hn' : (n : ℝ) ≠ 0 := by positivity
     simpa [div_self hn'] using avg (fun _ => 1)
