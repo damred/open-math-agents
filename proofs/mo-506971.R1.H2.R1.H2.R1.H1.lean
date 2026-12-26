@@ -1,6 +1,7 @@
 import OMAReductions.R_mo_506971_R1_H2_R1_H2_R1
 
 -- Step mo-506971.R1.H2.R1.H2.R1.H1: hypothesis H1 of reduction mo-506971.R1.H2.R1.H2.R1
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 -- With successor fixed, the zero and recursion laws determine both graphs.
 
