@@ -1,5 +1,6 @@
 import OMAReductions.R_oeis_a138004_R1_H1_R1
 
+-- Credit: @chrisneeley
 -- Credit: @damred
 -- In this range the required divisibility fails even without primality.
 set_option maxRecDepth 4096 in
