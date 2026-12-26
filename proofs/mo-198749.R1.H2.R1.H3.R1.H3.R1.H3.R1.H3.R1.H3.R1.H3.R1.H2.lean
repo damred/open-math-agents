@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_198749_R1_H2_R1_H3_R1_H3_R1_H3_R1_H3_R1_H3_R1_H3_R1
 
+-- Credit: @remuonageru
 -- Credit: @damred
 -- Source: https://mathoverflow.net/questions/198749
 -- The predecessor of a nonzero vertex is reached by the tail of a shortest word.
