@@ -37,7 +37,8 @@ theorem OMA.solution : OMA.R_oeis_a062730_R2_H1_R1_H2_R1.H1 := by
   rw [hdiff] at hgap
   change d * (b + d) < k at hgap
   have hd' : d ≤ 12 := by
-    by_contra! h
+    apply Nat.le_of_not_gt
+    intro h
     have hu : 13 * 13 ≤ d * (b+d) := Nat.mul_le_mul h (by omega)
     omega
   have hb : b < 15 := by
@@ -58,5 +59,5 @@ theorem OMA.solution : OMA.R_oeis_a062730_R2_H1_R1_H2_R1.H1 := by
   rw [hx, hy, hz]
   have hbc (j : ℕ) (hj : j ≤ r) : bc r j = r.choose j :=
     (Nat.choose_eq_factorial_div_factorial hj).symm
-  rw [hbc _ (by omega), hbc _ (by omega), hbc k (by omega)]
+  rw [hbc (i+d) (by omega), hbc i (by omega), hbc k (by unfold k; omega)]
   exact hap
