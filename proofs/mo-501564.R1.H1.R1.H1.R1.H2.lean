@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_501564_R1_H1_R1_H1_R1
 
+-- Credit: @seionwon
 -- Credit: @damred
 open Pell OMA.R_mo_501564_R1_H1_R1_H1_R1
 
