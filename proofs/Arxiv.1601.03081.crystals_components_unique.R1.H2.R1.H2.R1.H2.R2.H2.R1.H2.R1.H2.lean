@@ -1,5 +1,6 @@
 import OMAReductions.R_Arxiv_1601_03081_crystals_components_unique_R1_H2_R1_H2_R1_H2_R2_H2_R1_H2_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 -- Put s = k(X-Y)-1 and D = kp-A. The first equation forces s ≤ 6
 -- and X(ks-2D) = s(s-2). Except at s = 2 this bounds X by 24.
