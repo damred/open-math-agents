@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_509588_R1_H1_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 -- Count only positive exponents below j. Their y coordinates are units
 -- modulo r, so the slopes all lie in the affine chart with r elements.
