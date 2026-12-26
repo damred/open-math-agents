@@ -79,9 +79,9 @@ theorem permute (w : Fin n → ℝ) (e : Equiv.Perm (Fin n)) (p : ℝ) (t : ℕ)
     tail (linear w) p t = tail (linear (fun i => w (e i))) p t := by
   let f := linear (fun i => w (e i))
   have val (x : Bits n) : f (reindex e x) = linear w x :=
-    e.sum_comp (fun i => if x i then w i else 0)
+    Equiv.sum_comp e (fun i => if x i then w i else 0)
   have prob (x y : Bits n) : mutProb p (reindex e x) (reindex e y) = mutProb p x y :=
-    e.prod_comp (fun i => if x i = y i then 1 - p else p)
+    Equiv.prod_comp e (fun i => if x i = y i then 1 - p else p)
   have hm (r : ℕ) (x : Bits n) :
       miss (linear w) p r x = miss f p r (reindex e x) := by
     induction r generalizing x with
