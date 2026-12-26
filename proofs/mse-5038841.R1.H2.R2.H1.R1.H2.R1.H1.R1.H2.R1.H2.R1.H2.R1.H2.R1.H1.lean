@@ -1,5 +1,6 @@
 import OMAReductions.R_mse_5038841_R1_H2_R2_H1_R1_H2_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 -- The residue list is the H1 domain from @bigdegenenergy's reduction.
 
