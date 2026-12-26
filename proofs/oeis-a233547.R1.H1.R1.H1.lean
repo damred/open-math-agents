@@ -1,5 +1,6 @@
 import OMAReductions.R_oeis_a233547_R1_H1_R1
 
+-- Credit: @amp2600
 -- Credit: @damred
 -- By AM-GM the product of the two totients is at most n²/4.
 -- If 2p exceeded n, the gap between consecutive squares would
