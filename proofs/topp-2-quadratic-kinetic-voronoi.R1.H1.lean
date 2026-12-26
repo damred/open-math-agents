@@ -943,8 +943,9 @@ private theorem far_forward (M : Motion n) (t : ℝ) (hg : General M t)
   · exact Or.inl hall
   right
   obtain ⟨j, hji⟩ := Classical.not_forall.mp hall
+  have hij : i ≠ j := fun h => hji h.symm
   by_cases htwo : ∀ k, k = i ∨ k = j
-  · refine ⟨j, hji.symm, fun k _ => htwo k, Or.inl ?_⟩
+  · refine ⟨j, hij, fun k _ => htwo k, Or.inl ?_⟩
     intro k hki hkj
     exact False.elim ((htwo k).elim hki hkj)
   obtain ⟨k, hk⟩ := Classical.not_forall.mp htwo
@@ -962,7 +963,7 @@ private theorem far_forward (M : Motion n) (t : ℝ) (hg : General M t)
     have hv : ∃ l, v l ≠ 0 := by
       have hp0 : 0 < ‖p‖ := (le_max_left _ _).trans_lt hnorm
       rcases far_rate_nonzero (M.pos i t) (M.pos j t) (M.pos k t) p hp0
-          (hg i j k hji.symm hki hkj) with h₁ | h₂
+          (hg i j k hij hki hkj) with h₁ | h₂
       · exact ⟨j, h₁⟩
       · exact ⟨k, h₂⟩
     obtain ⟨l, u, hl, hle, hcl⟩ := far_first_hit g v hc.2 hv
