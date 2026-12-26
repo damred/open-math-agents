@@ -1,5 +1,6 @@
 import OMAReductions.R_mo_50022_R1_H2_R1_H3_R1_H3_R1_H4_R1
 
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 -- Below the inner radius the sum cannot reach one. Above the
 -- outer radius even the sum of all smaller powers cannot cancel
