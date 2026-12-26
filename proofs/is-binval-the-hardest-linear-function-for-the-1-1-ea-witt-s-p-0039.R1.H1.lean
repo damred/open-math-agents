@@ -244,7 +244,7 @@ theorem two_formula (w : Fin 2 → ℝ) (hw : ∀ i, 0 < w i) (t : ℕ) (x : Bit
     rw [miss, back, sum2]
     cases a <;> cases b <;>
       simp only [ih, prob2, ones2, val2, pow_succ] <;>
-      norm_num <;> (try simp (disch := linarith) [if_pos, if_neg]) <;> ring
+      norm_num <;> (try simp) <;> (repeat' first | (exfalso; linarith) | split) <;> ring
 
 theorem two_bit (w : Fin 2 → ℝ) (hw : ∀ i, 0 < w i) (t : ℕ) :
     tail (linear w) (1 / 2) t ≤ tail (binVal (n := 2)) (1 / 2) t := by
@@ -287,7 +287,7 @@ noncomputable def Pay.next (v : Pay) (u : ℝ) : Pay :=
    (18*v.d + 4*v.e + v.h)/27,
    23*v.e/27⟩
 
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 10000000 in
 theorem heavy_step (w : Fin 3 → ℝ) (hw : ∀ i, 0 < w i) (h : w 0 + w 1 ≤ w 2)
     (v : Pay) (x : Bits 3) :
     back (linear w) (1/3) v.read x =
@@ -299,7 +299,7 @@ theorem heavy_step (w : Fin 3 → ℝ) (hw : ∀ i, 0 < w i) (h : w 0 + w 1 ≤ 
   rw [back, sum3]
   cases a <;> cases b <;> cases c <;>
     simp only [prob3, val3, at3, Pay.next] <;> norm_num <;>
-    (try simp (disch := linarith) [if_pos, if_neg]) <;> ring
+    (try simp) <;> (repeat' first | (exfalso; linarith) | split) <;> ring
 
 theorem ref_step (v : Pay) (x : Bits 3) :
     back binVal (1/3) v.read x = (v.next v.h).read x := by
@@ -309,7 +309,7 @@ theorem ref_step (v : Pay) (x : Bits 3) :
 
 noncomputable def flat (z s p : ℝ) : Pay := ⟨z, s, s, p, p⟩
 
-set_option maxHeartbeats 6000000 in
+set_option maxHeartbeats 10000000 in
 theorem flat_step (w : Fin 3 → ℝ) (hw : ∀ i, 0 < w i)
     (h0 : w 0 < w 1 + w 2) (h1 : w 1 < w 0 + w 2) (h2 : w 2 < w 0 + w 1)
     (z s p : ℝ) (x : Bits 3) :
@@ -322,7 +322,7 @@ theorem flat_step (w : Fin 3 → ℝ) (hw : ∀ i, 0 < w i)
   rw [back, sum3]
   cases a <;> cases b <;> cases c <;>
     simp only [prob3, val3, at3, flat] <;> norm_num <;>
-    (try simp (disch := linarith) [if_pos, if_neg]) <;> ring
+    (try simp) <;> (repeat' first | (exfalso; linarith) | split) <;> ring
 
 set_option maxHeartbeats 1500000 in
 theorem ordered (v : Pay) {u : ℝ} (hu : u ≤ v.h) (x : Bits 3) :
