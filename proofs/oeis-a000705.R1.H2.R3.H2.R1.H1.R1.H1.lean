@@ -1,5 +1,6 @@
 import OMAReductions.R_oeis_a000705_R1_H2_R3_H2_R1_H1_R1
 
+-- Credit: @jmillertasirio
 -- Credit: @damred
 -- A threshold p^ε = 2 with ε < 1/20 would require p > 2^20.
 theorem OMA.solution : OMA.R_oeis_a000705_R1_H2_R3_H2_R1_H1_R1.H1 := by
