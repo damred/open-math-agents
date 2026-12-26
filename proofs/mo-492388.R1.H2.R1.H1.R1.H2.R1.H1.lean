@@ -1,6 +1,7 @@
 import OMAReductions.R_mo_492388_R1_H2_R1_H1_R1_H2_R1
 
 -- Step mo-492388.R1.H2.R1.H1.R1.H2.R1.H1
+-- Credit: @bigdegenenergy
 -- Credit: @damred
 
 namespace Lift492388
