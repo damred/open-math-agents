@@ -1,6 +1,7 @@
 import OMAReductions.R_mo_504306_R2_H1_R1_H1_R1
 
 -- Step mo-504306.R2.H1.R1.H1.R1.H2
+-- Credit: @seionwon
 -- Credit: @damred
 -- The squares of distinct prime divisors are pairwise coprime.
 theorem OMA.solution : OMA.R_mo_504306_R2_H1_R1_H1_R1.H2 := by
