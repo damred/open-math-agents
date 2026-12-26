@@ -1,5 +1,6 @@
 import OMAReductions.R_wp_does_a_moore_graph_with_girth_5_and_degree_57_exist_R2
 
+-- Credit: @amp2600
 -- Credit: @damred
 -- Bound the off-diagonal Gram entry by adding the coordinatewise
 -- inequalities obtained from the square of a difference.
