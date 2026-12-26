@@ -1,6 +1,7 @@
 import OMAReductions.R_mo_485458_R1_H3_R1_H3_R1_H1_R1_H3_R1_H3_R1
 
 -- Step mo-485458.R1.H3.R1.H3.R1.H1.R1.H3.R1.H3.R1.H1
+-- Credit: @seionwon
 -- Credit: @damred
 
 /-- A common cutoff for every pair of patterns. Raising each scale to the
